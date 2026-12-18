@@ -117,18 +117,18 @@ $looks = array(
 
 // name, look, shape, categories, brand, gender, family, concentration, price, sale, size(s), notes, stock, featured.
 $demo = array(
-	array( 'Demo Oud Royale', 'dark', 0, array( 'oud-collection', 'arabic-perfumes', 'best-sellers' ), 'Demo House', 'Unisex', 'Oud', 'Parfum', 2499, '', array( '50ml' => 2499, '100ml' => 3999 ), array( 'Saffron, Bergamot', 'Rose, Oud', 'Amber, Musk' ), 12, true ),
-	array( 'Demo Amber Noir', 'dark', 1, array( 'mens-perfumes', 'luxury-collection', 'best-sellers' ), 'Demo House', 'Men', 'Woody', 'Eau de Parfum', 1899, 1499, '100ml', array( 'Black pepper, Cardamom', 'Cedar, Leather', 'Amber, Vetiver' ), 8, true ),
-	array( 'Demo Rose Elixir', 'rose', 1, array( 'womens-perfumes', 'new-arrivals' ), 'Demo Atelier', 'Women', 'Floral', 'Eau de Parfum', 1699, '', '50ml', array( 'Pink pepper, Lychee', 'Damask rose, Peony', 'White musk, Vanilla' ), 15, true ),
-	array( 'Demo Musk Blanc', 'ivory', 2, array( 'unisex-perfumes', 'attars', 'new-arrivals' ), 'Demo Atelier', 'Unisex', 'Musk', 'Attar', 799, '', array( '6ml' => 799, '12ml' => 1399 ), array( 'Aldehydes', 'White musk, Iris', 'Sandalwood' ), 20, false ),
-	array( 'Demo Citrus Vert', 'green', 1, array( 'mens-perfumes', 'new-arrivals' ), 'Demo House', 'Men', 'Citrus', 'Eau de Toilette', 1299, 999, '100ml', array( 'Lime, Mint', 'Green tea, Neroli', 'Cedar' ), 3, false ),
-	array( 'Demo Sandal Heritage', 'sand', 2, array( 'arabic-perfumes', 'attars', 'best-sellers' ), 'Demo House', 'Unisex', 'Woody', 'Attar', 1199, '', '12ml', array( 'Cardamom', 'Sandalwood, Rose', 'Amber' ), 9, false ),
-	array( 'Demo Velvet Jasmine', 'rose', 0, array( 'womens-perfumes', 'luxury-collection' ), 'Demo Atelier', 'Women', 'Floral', 'Parfum', 2899, '', '50ml', array( 'Mandarin', 'Jasmine sambac, Tuberose', 'Sandalwood, Tonka' ), 0, false ),
-	array( 'Demo Midnight Oud', 'dark', 2, array( 'oud-collection', 'mens-perfumes' ), 'Demo House', 'Men', 'Oud', 'Eau de Parfum', 2199, '', '100ml', array( 'Saffron, Nutmeg', 'Oud, Patchouli', 'Leather, Musk' ), 6, false ),
-	array( 'Demo Ivory Bloom', 'ivory', 0, array( 'womens-perfumes', 'best-sellers' ), 'Demo Atelier', 'Women', 'Fresh', 'Eau de Toilette', 1399, '', '50ml', array( 'Pear, Bergamot', 'Freesia, Orange blossom', 'Cedar, Musk' ), 14, false ),
-	array( 'Demo Desert Spice', 'sand', 1, array( 'unisex-perfumes', 'arabic-perfumes' ), 'Demo House', 'Unisex', 'Spicy', 'Eau de Parfum', 1799, '', '100ml', array( 'Cinnamon, Saffron', 'Incense, Rose', 'Oud, Amber' ), 11, false ),
-	array( 'Demo Discovery Gift Set', 'ivory', 2, array( 'gift-sets', 'unisex-perfumes' ), 'Demo House', 'Unisex', 'Oriental', 'Eau de Parfum', 3499, 2999, '', array(), 5, true ),
-	array( 'Demo Aqua Breeze', 'green', 0, array( 'unisex-perfumes', 'new-arrivals' ), 'Demo Atelier', 'Unisex', 'Aquatic', 'Eau de Cologne', 899, '', '100ml', array( 'Sea salt, Lemon', 'Lavender', 'Driftwood' ), 18, false ),
+	array( 'Demo Rose Royale', 'dark', 0, array( 'unisex-perfumes' ), 'Demo House', 'Unisex', 'Oriental', 'Parfum', 2499, '', array( '50ml' => 2499, '100ml' => 3999 ), array( 'Saffron, Bergamot', 'Rose, Sandalwood', 'Amber, Musk' ), 12, true ),
+	array( 'Demo Amber Noir', 'dark', 1, array( 'mens-perfumes' ), 'Demo House', 'Men', 'Woody', 'Eau de Parfum', 1899, 1499, '100ml', array( 'Black pepper, Cardamom', 'Cedar, Leather', 'Amber, Vetiver' ), 8, true ),
+	array( 'Demo Rose Elixir', 'rose', 1, array( 'womens-perfumes' ), 'Demo Atelier', 'Women', 'Floral', 'Eau de Parfum', 1699, '', '50ml', array( 'Pink pepper, Lychee', 'Damask rose, Peony', 'White musk, Vanilla' ), 15, true ),
+	array( 'Demo Musk Blanc', 'ivory', 2, array( 'unisex-perfumes', 'attars' ), 'Demo Atelier', 'Unisex', 'Musk', 'Attar', 799, '', array( '6ml' => 799, '12ml' => 1399 ), array( 'Aldehydes', 'White musk, Iris', 'Sandalwood' ), 20, false ),
+	array( 'Demo Citrus Vert', 'green', 1, array( 'mens-perfumes' ), 'Demo House', 'Men', 'Citrus', 'Eau de Toilette', 1299, 999, '100ml', array( 'Lime, Mint', 'Green tea, Neroli', 'Cedar' ), 3, false ),
+	array( 'Demo Sandal Heritage', 'sand', 2, array( 'attars' ), 'Demo House', 'Unisex', 'Woody', 'Attar', 1199, '', '12ml', array( 'Cardamom', 'Sandalwood, Rose', 'Amber' ), 9, false ),
+	array( 'Demo Velvet Jasmine', 'rose', 0, array( 'womens-perfumes' ), 'Demo Atelier', 'Women', 'Floral', 'Parfum', 2899, '', '50ml', array( 'Mandarin', 'Jasmine sambac, Tuberose', 'Sandalwood, Tonka' ), 0, false ),
+	array( 'Demo Midnight Leather', 'dark', 2, array( 'mens-perfumes' ), 'Demo House', 'Men', 'Woody', 'Eau de Parfum', 2199, '', '100ml', array( 'Saffron, Nutmeg', 'Cedar, Patchouli', 'Leather, Musk' ), 6, false ),
+	array( 'Demo Ivory Bloom', 'ivory', 0, array( 'womens-perfumes' ), 'Demo Atelier', 'Women', 'Fresh', 'Eau de Toilette', 1399, '', '50ml', array( 'Pear, Bergamot', 'Freesia, Orange blossom', 'Cedar, Musk' ), 14, false ),
+	array( 'Demo Desert Spice', 'sand', 1, array( 'unisex-perfumes' ), 'Demo House', 'Unisex', 'Spicy', 'Eau de Parfum', 1799, '', '100ml', array( 'Cinnamon, Saffron', 'Incense, Rose', 'Sandalwood, Amber' ), 11, false ),
+	array( 'Demo Discovery Gift Set', 'ivory', 2, array( 'unisex-perfumes' ), 'Demo House', 'Unisex', 'Oriental', 'Eau de Parfum', 3499, 2999, '', array(), 5, true ),
+	array( 'Demo Aqua Breeze', 'green', 0, array( 'unisex-perfumes' ), 'Demo Atelier', 'Unisex', 'Aquatic', 'Eau de Cologne', 899, '', '100ml', array( 'Sea salt, Lemon', 'Lavender', 'Driftwood' ), 18, false ),
 );
 
 $tax_term_ids = function ( $taxonomy, $names ) {

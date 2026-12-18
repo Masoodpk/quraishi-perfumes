@@ -1,4 +1,4 @@
-# Qureshi Perfumes — owner's guide
+# Quraishi Perfumes — owner's guide
 
 Everything here can be done from your phone. You never need to touch code.
 
@@ -29,7 +29,7 @@ The website does not take payment and does not record orders. Your WhatsApp chat
 5. **Description**: tell the story of the fragrance.
 6. **Price**: the regular price. To run an offer, add a **Sale price**; the site shows the old price crossed out and a discount badge.
 7. **Inventory**: turn on stock tracking and enter the quantity. When it reaches 0 the site shows "Sold out".
-8. **Categories**: tick the collections it belongs to (Men's Perfumes, Oud Collection, New Arrivals, Best Sellers…).
+8. **Categories**: tick Men's, Women's or Unisex Perfumes, and Attars for attars. A perfume can be in more than one.
 9. **Short description**: one or two lines shown near the price.
 10. Tap **Publish**.
 
@@ -69,10 +69,8 @@ Anything left empty simply does not appear on the page. In newer versions of the
 | Homepage part | How to change it |
 | --- | --- |
 | Signature selection | Mark a product as **Featured** (the star) |
-| Best-selling perfumes | Put products in the **Best Sellers** category |
-| New arrivals | Put products in the **New Arrivals** category (if empty, the newest products show) |
+| New arrivals | Automatic: the four newest perfumes |
 | Men's / Women's / Unisex rows | Put products in those categories |
-| Arabic & Oud row | **Arabic Perfumes** or **Oud Collection** category |
 | Collection tiles | Shop Settings → Homepage: Featured Collections. The tile photo is the category's image. |
 
 A row with no products hides itself.
@@ -87,7 +85,9 @@ Phone browser: **Products → Categories**.
 - **Rename / change photo**: tap the category → Edit.
 - **Delete**: products are kept; they just leave that category.
 
-New categories appear in the shop filter and on the Collections page automatically. To add one to the top menu: **Appearance → Menus**.
+The shop starts with four categories: **Men's Perfumes, Women's Perfumes, Unisex Perfumes, Attars**. Keep it that small while the range is small; a category with one or two perfumes looks empty. Add one (for example Gift Sets) only when it will hold at least four or five perfumes.
+
+New categories appear in the shop filter and on the Collections page automatically. To add one to the top menu: **Appearance → Menus**. "Uncategorized" is WooCommerce's built-in fallback and is hidden from customers.
 
 ---
 
@@ -95,16 +95,20 @@ New categories appear in the shop filter and on the Collections page automatical
 
 Dashboard → **Shop Settings**. Change something, then press **Publish**.
 
+- **Ordering**
+  - **How customers order:** keep **WhatsApp only** for now. Choose "WhatsApp and online payment" only after a payment plugin such as Razorpay is installed and tested. Until a payment method is switched on, the site stays WhatsApp-only, even if this option is chosen.
+  - **Short facts beside the order button:** one per line, for example "Cash on delivery available". Use only things that are true. Leave empty to hide.
+  - **Show a WhatsApp button on every product card:** off by default. Lists look cleaner on phones when customers tap a perfume first, then order from its page.
 - **WhatsApp & Contact** — WhatsApp number (with country code, like `919876543210`), the greeting on order messages, email, address, business hours, a short shipping note.
 - **Social Media Links** — Instagram, Facebook, YouTube.
 - **Announcement Bar** — the thin black line at the very top. Leave empty to hide it.
 - **Homepage: Main Banner** — the big photo, heading, text and button.
-- **Homepage: Promo Banner 1 and 2** — photo, text and where the button goes. Clear the heading to hide a banner.
+- **Homepage: Promo Banner 1 and 2** — photo, text and where the button goes. Banner 1 promotes Attars. Banner 2 is hidden until you give it a heading (use it later, for example for gift sets or a festival offer). Clear a heading to hide a banner.
 - **Homepage: About Section** — photo and text.
 - **Homepage: Why Choose Us** — four short points.
 - **Homepage: Customer Reviews** — add up to three real reviews. Hidden until you add one.
 - **Homepage: Instagram Showcase** — upload up to six photos from your Instagram.
-- **Site Identity** (in the main list) — logo.
+- **Site Identity** (in the main list) — the gold Quraishi logo and "Q" tab icon are already built in. Upload a logo here only to replace them, and a **Site Icon** to replace the small "Q" shown in browser tabs and on phone home screens.
 
 Changing the WhatsApp number here changes it everywhere: every order button, the floating button, the footer and the contact page.
 

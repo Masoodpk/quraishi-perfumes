@@ -26,10 +26,10 @@ Elementor is **not required**. If you want it for extra pages (About, landing pa
 ## 3. Install the theme
 
 1. **Appearance → Themes → Add New → Upload Theme**.
-2. Choose `dist/qureshi-perfumes.zip`, then **Install** and **Activate**.
+2. Choose `dist/quraishi-perfumes.zip`, then **Install** and **Activate**.
 3. Open any dashboard page once. The theme then sets the shop up automatically:
    - currency INR (₹) with no decimals
-   - product categories (Men's, Women's, Unisex, Arabic, Oud, Luxury, Attars, Gift Sets, New Arrivals, Best Sellers)
+   - product categories (Men's Perfumes, Women's Perfumes, Unisex Perfumes, Attars). Kept small on purpose for a new shop; add more later in Products → Categories.
    - product attributes: Size, Gender, Fragrance Family, Concentration
    - pages: Home, Collections, About Us, Contact Us, FAQ, Shipping Information, Return Policy, Terms and Conditions, Privacy Policy
    - the main menu and two footer menus

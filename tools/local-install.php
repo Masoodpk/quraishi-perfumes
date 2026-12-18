@@ -1,7 +1,7 @@
 <?php
 /**
  * LOCAL TESTING ONLY. Sets up a throwaway WordPress in ../local using SQLite
- * (no MySQL needed), activates WooCommerce and the Qureshi Perfumes theme.
+ * (no MySQL needed), activates WooCommerce and the Quraishi Perfumes theme.
  *
  * Usage:  php tools/local-install.php
  * Then:   php tools/local-demo.php        (optional demo products)
@@ -26,9 +26,9 @@ if ( ! is_dir( $qp_wp_dir ) ) {
 
 if ( 'install' === $qp_step ) {
 	// Theme: symlink so edits show up immediately.
-	$link = $qp_wp_dir . '/wp-content/themes/qureshi-perfumes';
+	$link = $qp_wp_dir . '/wp-content/themes/quraishi-perfumes';
 	if ( ! file_exists( $link ) ) {
-		symlink( $qp_root . '/theme/qureshi-perfumes', $link );
+		symlink( $qp_root . '/theme/quraishi-perfumes', $link );
 	}
 
 	// SQLite drop-in.
@@ -51,7 +51,14 @@ if ( 'install' === $qp_step ) {
 			$config .= "define( '$k', '" . bin2hex( random_bytes( 32 ) ) . "' );\n";
 		}
 		$config .= "\$table_prefix = 'wp_';\n";
-		$config .= "define( 'WP_HOME', '$qp_url' );\ndefine( 'WP_SITEURL', '$qp_url' );\n";
+		// Follow the address the page was opened with (localhost or this Mac's
+		// Wi-Fi address, for `npm run phone`); only local/private addresses count.
+		$config .= <<<'PHP'
+$qp_host = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '';
+$qp_ok   = preg_match( '/^(localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}):8765$/', $qp_host );
+
+PHP;
+		$config .= "define( 'WP_HOME', \$qp_ok ? 'http://' . \$qp_host : '$qp_url' );\ndefine( 'WP_SITEURL', WP_HOME );\n";
 		$config .= "define( 'WP_DEBUG', true );\ndefine( 'WP_DEBUG_LOG', true );\ndefine( 'WP_DEBUG_DISPLAY', false );\n";
 		$config .= "define( 'DISABLE_WP_CRON', true );\ndefine( 'AUTOMATIC_UPDATER_DISABLED', true );\n";
 		$config .= "if ( ! defined( 'ABSPATH' ) ) {\n\tdefine( 'ABSPATH', __DIR__ . '/' );\n}\nrequire_once ABSPATH . 'wp-settings.php';\n";
@@ -66,7 +73,7 @@ if ( 'install' === $qp_step ) {
 
 	if ( ! is_blog_installed() ) {
 		$password = bin2hex( random_bytes( 9 ) );
-		wp_install( 'Qureshi Perfumes', 'owner', 'owner@example.test', false, '', $password );
+		wp_install( 'Quraishi Perfumes', 'owner', 'owner@example.test', false, '', $password );
 		file_put_contents( $qp_root . '/local/LOCAL-LOGIN.txt', "Local test site only\nURL: $qp_url/wp-admin/\nUser: owner\nPassword: $password\n" );
 		echo "WordPress installed. Login saved in local/LOCAL-LOGIN.txt\n";
 	}
@@ -86,7 +93,7 @@ if ( 'configure' === $qp_step ) {
 
 	wp_set_current_user( 1 );
 
-	update_option( 'blogdescription', 'Luxury perfumes, attars and oud' );
+	update_option( 'blogdescription', 'Luxury perfumes and attars' );
 	update_option( 'timezone_string', 'Asia/Kolkata' );
 
 	if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
@@ -97,7 +104,7 @@ if ( 'configure' === $qp_step ) {
 		}
 		echo "WooCommerce activated.\n";
 	}
-	switch_theme( 'qureshi-perfumes' );
+	switch_theme( 'quraishi-perfumes' );
 	echo "Theme activated. Run again with 'setup' to finish.\n";
 
 	passthru( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __FILE__ ) . ' setup', $code );
