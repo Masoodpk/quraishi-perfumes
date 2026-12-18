@@ -1,0 +1,9 @@
+{
+  "name": "qureshi-perfumes",
+  "private": true,
+  "description": "Local test site for the Qureshi Perfumes WordPress theme. Needs PHP 8.1+, no npm packages.",
+  "scripts": {
+    "dev": "PHP_CLI_SERVER_WORKERS=6 php -S localhost:8765 -t local/wordpress tools/local-router.php",
+    "zip": "rm -f dist/qureshi-perfumes.zip && cd theme && zip -qr ../dist/qureshi-perfumes.zip qureshi-perfumes -x '*.DS_Store'"
+  }
+}
