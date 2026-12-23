@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Breadcrumb } from '@/components/bits';
+import { Banner } from '@/components/banner';
 import { Listing } from '@/components/listing';
 import { activeCount, readFilters, type SearchParams } from '@/lib/catalogue';
 import { getShop } from '@/lib/shop';
@@ -21,15 +21,11 @@ export default async function ShopPage({ searchParams }: Props) {
   const shop = await getShop();
   const f = readFilters(await searchParams);
   const cat = shop.categories.find((c) => c.slug === f.cat);
-  const title = f.q ? `Results for “${f.q}”` : cat ? cat.name : 'Shop';
+  const title = f.q ? `Results for “${f.q}”` : cat ? cat.name : f.family ? `${f.family} perfumes` : f.sort === 'new' ? 'New in' : 'All perfumes';
   return (
     <main id="main" className="qp-main">
-      <div className="qp-container">
-        <header className="qp-pagehead">
-          <Breadcrumb items={title === 'Shop' ? [['Shop']] : [['Shop', '/shop'], [title]]} />
-          <h1 className="qp-pagehead__title">{title}</h1>
-          {cat?.description && <p>{cat.description}</p>}
-        </header>
+      <Banner title={title} text={cat?.description} image={cat?.image} crumbs={title === 'All perfumes' ? [['Shop']] : [['Shop', '/shop'], [title]]} />
+      <div className="qp-container qp-listing">
         <Listing shop={shop} filters={f} />
       </div>
     </main>

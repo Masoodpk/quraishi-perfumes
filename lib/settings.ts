@@ -19,6 +19,18 @@ const promo = (n: number, v: { eyebrow: string; heading: string; text: string; b
   ],
 });
 
+const slide = (n: number): Group => ({
+  title: `Homepage: extra banner ${n - 1}`,
+  help: 'For an offer, a season or a new launch. Hidden until you add a photo. Wide photos with empty space on the left look best.',
+  fields: [
+    { key: `slide${n}_image`, label: 'Photo', type: 'image' },
+    { key: `slide${n}_heading`, label: 'Heading', type: 'text' },
+    { key: `slide${n}_text`, label: 'Text', type: 'textarea' },
+    { key: `slide${n}_btn`, label: 'Button text', type: 'text', value: 'Discover' },
+    { key: `slide${n}_url`, label: 'Button link', type: 'url', help: 'Leave empty to link to the shop.' },
+  ],
+});
+
 export const SETTING_GROUPS: Group[] = [
   {
     title: 'WhatsApp and contact',
@@ -43,7 +55,7 @@ export const SETTING_GROUPS: Group[] = [
   {
     title: 'Announcement bar',
     fields: [
-      { key: 'announce_text', label: 'Text', type: 'text', value: 'Order directly on WhatsApp — browse, choose and message us', help: 'Leave empty to hide the bar.' },
+      { key: 'announce_text', label: 'Messages', type: 'textarea', value: 'Order in one message on WhatsApp\nNot sure what to choose? Ask us', help: 'One per line. Several lines take turns. Leave empty to hide the bar.' },
       { key: 'announce_url', label: 'Link (optional)', type: 'url' },
     ],
   },
@@ -64,8 +76,11 @@ export const SETTING_GROUPS: Group[] = [
       { key: 'hero_btn', label: 'Button text', type: 'text', value: 'Explore the collection' },
       { key: 'hero_url', label: 'Button link', type: 'url', help: 'Leave empty to link to the shop.' },
       { key: 'hero_image', label: 'Photo', type: 'image', help: 'Leave empty to show the Quraishi bottle.' },
+      { key: 'hero_products', label: 'Also show two featured perfumes in the banner', type: 'checkbox', value: true },
     ],
   },
+  slide(2),
+  slide(3),
   {
     title: 'Homepage: collections',
     fields: [
@@ -89,9 +104,9 @@ export const SETTING_GROUPS: Group[] = [
     ],
   },
   {
-    title: 'Homepage: why choose us',
+    title: 'Homepage: short facts under the banner',
+    help: 'True facts only. Empty points are hidden.',
     fields: [
-      { key: 'why_heading', label: 'Heading', type: 'text', value: 'Why choose us' },
       { key: 'why1_title', label: 'Point 1', type: 'text', value: 'Carefully selected' },
       { key: 'why1_text', label: 'Point 1 text', type: 'textarea', value: 'Every fragrance is chosen for quality and character.' },
       { key: 'why2_title', label: 'Point 2', type: 'text', value: 'Long lasting' },
@@ -100,6 +115,14 @@ export const SETTING_GROUPS: Group[] = [
       { key: 'why3_text', label: 'Point 3 text', type: 'textarea', value: 'Talk to us directly on WhatsApp before you order.' },
       { key: 'why4_title', label: 'Point 4', type: 'text', value: 'Simple ordering' },
       { key: 'why4_text', label: 'Point 4 text', type: 'textarea', value: 'No account and no online payment. Just message us.' },
+    ],
+  },
+  {
+    title: 'Homepage: find your scent',
+    help: 'Three quick questions that suggest perfumes from your shop. It uses "For", "Fragrance type" and the price of each perfume, so fill those in.',
+    fields: [
+      { key: 'finder_heading', label: 'Heading', type: 'text', value: 'Find your scent', help: 'Leave empty to hide this section.' },
+      { key: 'finder_text', label: 'Text', type: 'textarea', value: 'Three questions, and we will show you where to start.' },
     ],
   },
   {
@@ -136,7 +159,7 @@ export const SETTING_GROUPS: Group[] = [
 export const SETTING_FIELDS = SETTING_GROUPS.flatMap((g) => g.fields);
 
 /** Text settings by key; missing ones fall back to the starter value above. */
-export type Settings = Record<string, string> & { card_wa: string };
+export type Settings = Record<string, string>;
 
 export function mergeSettings(saved: Record<string, unknown>): Settings {
   const out: Record<string, string> = {};

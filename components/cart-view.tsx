@@ -19,16 +19,17 @@ export function CartView({ items, number, greeting }: { items: CartItem[]; numbe
 
   // Prices and stock come from the shop, never from the saved cart, so an old cart cannot show an old price.
   const lines: Line[] = [];
-  let gone = 0;
+  const lost: string[] = [];
   for (const l of cart) {
     const item = items.find((i) => i.id === l.product);
     const size = item?.sizes.find((s) => s.id === l.size);
     if (item && size && inStock(size)) lines.push({ item, size, qty: Math.min(l.qty, size.stock ?? l.qty) });
-    else gone += 1;
+    else lost.push(l.size);
   }
 
+  const gone = lost.length;
   const notice = gone > 0 && (
-    <p className="qp-notice">{gone === 1 ? 'One perfume in your cart is no longer available and is not in this order.' : `${gone} perfumes in your cart are no longer available and are not in this order.`}</p>
+    <p className="qp-notice">{gone === 1 ? 'One perfume in your cart is no longer available and is not in this order.' : `${gone} perfumes in your cart are no longer available and are not in this order.`}{' '}<button type="button" className="qp-textbtn" onClick={() => lost.forEach((id) => setQty(id, 0))}>Remove</button></p>
   );
 
   if (!lines.length) {

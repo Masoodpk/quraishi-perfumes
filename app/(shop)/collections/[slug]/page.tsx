@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Breadcrumb } from '@/components/bits';
+import { Banner } from '@/components/banner';
 import { Listing } from '@/components/listing';
 import { readFilters } from '@/lib/catalogue';
 import { getShop } from '@/lib/shop';
@@ -24,12 +24,8 @@ export default async function CollectionPage({ params }: Props) {
   if (!c) notFound();
   return (
     <main id="main" className="qp-main">
-      <div className="qp-container">
-        <header className="qp-pagehead">
-          <Breadcrumb items={[['Shop', '/shop'], [c.name]]} />
-          <h1 className="qp-pagehead__title">{c.name}</h1>
-          {c.description && <p>{c.description}</p>}
-        </header>
+      <Banner title={c.name} text={c.description} image={c.image} crumbs={[['Shop', '/shop'], [c.name]]} />
+      <div className="qp-container qp-listing">
         <Listing shop={await getShop()} filters={readFilters({}, c.slug)} />
       </div>
     </main>

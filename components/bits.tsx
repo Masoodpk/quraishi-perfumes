@@ -35,13 +35,10 @@ export function Socials({ settings }: { settings: Settings }) {
   );
 }
 
-export function SectionHead({ eyebrow, title, href, label = 'View all' }: { eyebrow: string; title: string; href?: string; label?: string }) {
+export function SectionHead({ title, href, label = 'View all' }: { title: string; href?: string; label?: string }) {
   return (
     <div className="qp-head">
-      <div>
-        <p className="qp-eyebrow">{eyebrow}</p>
-        <h2 className="qp-head__title">{title}</h2>
-      </div>
+      <h2 className="qp-head__title">{title}</h2>
       {href && <Link className="qp-link" href={href}>{label} <Icon name="arrow" size={16} /></Link>}
     </div>
   );

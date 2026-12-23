@@ -1,5 +1,5 @@
 /* Owner's admin: made for a phone first. 16px fields stop iPhones zooming in. */
-.ad { min-height: 100dvh; background: var(--ivory); }
+.ad { min-height: 100dvh; background: #f7f6f3; }
 .ad-wrap { max-width: 860px; margin-inline: auto; padding-inline: 16px; }
 .ad-main { padding-block: 22px 120px; }
 .ad h1 { font-size: 32px; margin: 0; }

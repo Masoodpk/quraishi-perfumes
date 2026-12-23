@@ -1,35 +1,44 @@
 import Link from 'next/link';
 import { Logo, Socials, WaLink } from '@/components/bits';
+import { Announce } from '@/components/announce';
 import { Header } from '@/components/header';
 import { Icon } from '@/components/icon';
+import { Photo } from '@/components/photo';
+import { TabBar } from '@/components/tab-bar';
 import { Toast } from '@/components/toast';
+import { valuesOf } from '@/lib/catalogue';
 import { safeUrl } from '@/lib/settings';
 import { getShop } from '@/lib/shop';
 import { SITE_NAME } from '@/lib/site';
 import { waUrl } from '@/lib/whatsapp';
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
-  const { settings: s, categories, pages } = await getShop();
+  const { settings: s, categories, pages, products } = await getShop();
   const cats = categories.map((c) => ({ href: `/collections/${c.slug}`, label: c.name }));
-  // More than five categories would not fit the desktop menu; the rest are on the Collections page.
+  const scents = valuesOf(products, 'family').map((f) => ({ href: `/shop?family=${encodeURIComponent(f)}`, label: f }));
+  const pick = products.find((p) => p.featured && p.images[0]) ?? products.find((p) => p.images[0]);
   const menu = [
-    { href: '/shop', label: 'Shop' },
-    ...cats.slice(0, 5),
-    ...(cats.length > 5 ? [{ href: '/collections', label: 'All collections' }] : []),
+    { href: '/shop?sort=new', label: 'New in' },
+    ...(s.finder_heading ? [{ href: '/#find', label: 'Find your scent' }] : []),
     ...(pages.some((p) => p.slug === 'about-us') ? [{ href: '/about-us', label: 'About' }] : []),
     { href: '/contact-us', label: 'Contact' },
   ];
   const number = s.wa_number.replace(/\D+/g, '');
+  const announcements = [...new Set(s.announce_text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean))].slice(0, 5);
   const announceUrl = safeUrl(s.announce_url);
 
   return (
     <>
       <a className="qp-skip" href="#main">Skip to content</a>
-      {s.announce_text && (
-        <div className="qp-announce">{announceUrl ? <a href={announceUrl}>{s.announce_text}</a> : <span>{s.announce_text}</span>}</div>
-      )}
+      {announcements.length > 0 && <Announce lines={announcements} href={announceUrl} />}
       <Header
-        menu={menu} logo={<Logo />} drawerLogo={<Logo link={false} />}
+        menu={menu} categories={cats} scents={scents} logo={<Logo />} drawerLogo={<Logo link={false} />}
+        pick={pick && (
+          <Link className="qp-mega__pick" href={`/product/${pick.slug}`}>
+            <span className="qp-arch"><Photo path={pick.images[0]} alt="" sizes="220px" /></span>
+            <span><small>{pick.brand || 'Featured'}</small>{pick.name}</span>
+          </Link>
+        )}
         drawerFoot={<><WaLink settings={s} className="qp-btn qp-btn--wa qp-btn--block" /><Socials settings={s} /></>}
       />
 
@@ -56,7 +65,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
               {pages.filter((p) => p.slug !== 'about-us').map((p) => <li key={p.slug}><Link href={`/${p.slug}`}>{p.title}</Link></li>)}
             </ul>
           </nav>
-          <div className="qp-footer__col">
+          {(number || s.phone || s.email || s.address || s.hours) && <div className="qp-footer__col">
             <h2 className="qp-footer__title">Contact</h2>
             <ul className="qp-contactlist">
               {number && <li><Icon name="whatsapp" size={18} /><a href={waUrl(number, s.wa_general)} target="_blank" rel="noopener">+{number}</a></li>}
@@ -65,7 +74,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
               {s.address && <li><Icon name="pin" size={18} /><span className="qp-lines">{s.address}</span></li>}
               {s.hours && <li><Icon name="clock" size={18} /><span className="qp-lines">{s.hours}</span></li>}
             </ul>
-          </div>
+          </div>}
         </div>
         <div className="qp-container qp-footer__base">
           <p>&copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</p>
@@ -73,6 +82,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
         </div>
       </footer>
 
+      <TabBar waHref={waUrl(number, s.wa_general)} />
       <a className="qp-float" href={waUrl(number, s.wa_general)} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><Icon name="whatsapp" size={28} /></a>
       <Toast />
     </>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Banner } from '@/components/banner';
 import { CategoryTiles } from '@/components/tiles';
 import { getShop } from '@/lib/shop';
 
@@ -8,9 +9,9 @@ export default async function Collections() {
   const { categories, products } = await getShop();
   return (
     <main id="main" className="qp-main">
-      <div className="qp-container">
-        <header className="qp-pagehead qp-pagehead--center"><p className="qp-eyebrow">Browse</p><h1 className="qp-pagehead__title">Collections</h1></header>
-        <CategoryTiles categories={categories} products={products} counts />
+      <Banner title="Collections" crumbs={[['Collections']]} />
+      <div className="qp-container qp-listing">
+        <CategoryTiles categories={categories} products={products} />
       </div>
     </main>
   );

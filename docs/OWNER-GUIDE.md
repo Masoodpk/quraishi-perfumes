@@ -24,6 +24,16 @@ To hide a perfume without deleting it, untick **Show in the shop**. To put it on
 
 WhatsApp number, contact details, homepage text and photos, reviews, social links. Each block has its own **Save** button. The WhatsApp number needs the country code: `91` and then the 10 digits.
 
+## What the homepage shows
+
+- **Banner:** the first slide is yours to write. **Extra banner 1 and 2** appear once you add a photo: use them for an offer, a season or a launch.
+- **Featured perfumes:** the first perfume with **Feature on the homepage** ticked gets its own large section. The next two become banner slides. They need a photo and stock.
+- **Find your scent:** suggests perfumes using **For**, **Fragrance type** and price, so fill those in on every perfume.
+- **Scent notes:** appear once your perfumes have at least 6 different notes between them. Separate notes with commas.
+- **Collections:** a category without a photo shows a close-up of the Quraishi bottle. Add a photo under **Categories** to replace it.
+- **Second photo:** on a computer, pointing at a perfume in a list shows its second photo.
+- **Announcement bar:** one message per line. Several messages take turns.
+
 ## Pages
 
 About, FAQ, shipping, returns, privacy and terms. Leave an empty line between paragraphs, and start a line with `##` for a heading.

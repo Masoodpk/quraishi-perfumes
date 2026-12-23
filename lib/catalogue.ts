@@ -87,3 +87,17 @@ export function relatedTo(shop: Shop, p: Product): { related: Product[]; recomme
   const recommended = others.filter((x) => p.family && x.family === p.family && !related.includes(x)).slice(0, 4);
   return { related, recommended };
 }
+
+/** Every scent note in the shop, most used first. */
+export function notesOf(products: Product[], n = 14): string[] {
+  const seen = new Map<string, { name: string; count: number }>();
+  for (const p of products) {
+    for (const raw of [p.top_notes, p.middle_notes, p.base_notes].join(',').split(/[,;/]/)) {
+      const name = raw.trim();
+      if (!name || name.length > 24) continue;
+      const k = name.toLowerCase();
+      seen.set(k, { name: seen.get(k)?.name ?? name, count: (seen.get(k)?.count ?? 0) + 1 });
+    }
+  }
+  return [...seen.values()].sort((a, b) => b.count - a.count).slice(0, n).map((x) => x.name);
+}

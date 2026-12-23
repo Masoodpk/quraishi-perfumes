@@ -95,8 +95,8 @@ export default async function ProductPage({ params }: Props) {
               <div className="qp-prose"><RichText text={p.description} /></div>
             </section>
           )}
-          {related.length > 0 && <section className="qp-related"><SectionHead eyebrow="You may also like" title="Related perfumes" /><ProductRail products={related} settings={s} /></section>}
-          {recommended.length > 0 && <section className="qp-related"><SectionHead eyebrow="Chosen for you" title="Recommended fragrances" /><ProductRail products={recommended} settings={s} /></section>}
+          {related.length > 0 && <section className="qp-related"><SectionHead title="You may also like" /><ProductRail products={related} settings={s} /></section>}
+          {recommended.length > 0 && <section className="qp-related"><SectionHead title="From the same scent family" /><ProductRail products={recommended} settings={s} /></section>}
         </div>
       </div>
     </main>
