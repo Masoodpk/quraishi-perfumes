@@ -90,3 +90,12 @@
 .ad-login { min-height: 100dvh; background: var(--black); display: grid; align-content: center; justify-items: center; gap: 26px; padding: 24px 16px; }
 .ad-login .qp-logo__img { height: 70px; }
 .ad-login .ad-card { width: 100%; max-width: 400px; padding: 26px 22px; display: grid; gap: 18px; margin: 0; }
+
+/* Password box with show/hide button */
+.ad-password { position: relative; }
+.ad .ad-password input[type][id] { padding-right: 52px; }
+.ad-password button {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 48px; display: grid; place-items: center;
+  padding: 0; border: 0; background: none; color: var(--charcoal); cursor: pointer;
+}
+.ad-password input::-ms-reveal { display: none; }

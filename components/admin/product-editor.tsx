@@ -47,6 +47,8 @@ export function ProductEditor({ product: p, categories, brands }: { product?: Pr
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    const odd = sizes.find((s) => s.sale_price.trim() && Number(s.sale_price) < Number(s.price) * 0.2);
+    if (odd && !confirm(`Customers will pay only ₹${odd.sale_price.trim()} for ${odd.label || 'this perfume'} instead of ₹${odd.price.trim()}. Is that right?\n\nIf there is no offer, press Cancel and empty the offer price.`)) return;
     start(async () => {
       try {
         const r = await saveProduct({ id: p?.id ?? '', ...f, sizes: sizes.map(({ key: _key, ...s }) => s) });
@@ -101,7 +103,7 @@ export function ProductEditor({ product: p, categories, brands }: { product?: Pr
 
       <section className="ad-card">
         <h2>Sizes and prices</h2>
-        <p className="ad-help">Leave stock empty if you do not count bottles. Enter 0 to show “Sold out”.</p>
+        <p className="ad-help">Leave stock empty if you do not count bottles. Enter 0 to show “Sold out”. Offer price is the full amount the customer pays, not the discount. Leave it empty if there is no offer.</p>
         {sizes.map((s, i) => (
           <div className="ad-size" key={s.key} role="group" aria-label={`Size ${i + 1}`}>
             <label>Size<input value={s.label} placeholder="50ml" maxLength={40} onChange={(e) => setSize(s.key, { label: e.target.value })} /></label>

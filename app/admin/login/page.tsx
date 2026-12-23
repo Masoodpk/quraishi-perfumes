@@ -1,5 +1,6 @@
 import { signIn, signOut } from '../actions';
 import { AdminForm } from '@/components/admin/form';
+import { PasswordInput } from '@/components/admin/password';
 import { Logo } from '@/components/bits';
 import { isConfigured } from '@/lib/env';
 
@@ -18,7 +19,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         )}
         <AdminForm action={signIn} button="Sign in">
           <div className="ad-field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="username" required /></div>
-          <div className="ad-field"><label htmlFor="password">Password</label><input id="password" name="password" type="password" autoComplete="current-password" required /></div>
+          <div className="ad-field"><label htmlFor="password">Password</label><PasswordInput id="password" name="password" autoComplete="current-password" required /></div>
         </AdminForm>
       </div>
     </main>
