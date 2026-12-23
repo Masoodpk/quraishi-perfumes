@@ -99,3 +99,10 @@
   padding: 0; border: 0; background: none; color: var(--charcoal); cursor: pointer;
 }
 .ad-password input::-ms-reveal { display: none; }
+
+/* Placeholder while an admin page loads */
+.ad-loading { display: grid; gap: 14px; }
+.ad-loading i { height: 72px; background: rgba(12, 11, 10, .06); border-radius: var(--radius); animation: ad-pulse 1.2s ease-in-out infinite alternate; }
+.ad-loading i:first-of-type { width: 200px; height: 40px; margin-bottom: 6px; }
+@keyframes ad-pulse { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .ad-loading i { animation: none; } }

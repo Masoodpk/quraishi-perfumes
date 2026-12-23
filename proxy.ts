@@ -17,7 +17,7 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  await db.auth.getUser();
+  await db.auth.getClaims(); // renews an expired session; otherwise needs no trip to Supabase
   return response;
 }
 

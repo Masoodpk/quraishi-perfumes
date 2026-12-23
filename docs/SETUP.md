@@ -78,6 +78,8 @@ From then on, every push to GitHub updates the site.
 - [ ] **Vercel plan:** the free Hobby plan is for personal, non-commercial sites. A shop that sells needs Pro.
 - [ ] **Supabase plan:** a free project is paused after about a week without activity, and has no automatic backups. Pro removes both limits. If a free project is paused, open the Supabase dashboard and click **Restore**.
 
+The website code runs in Singapore (`regions` in `vercel.json`), next to the Supabase project. If you ever create the Supabase project in another region, change it to match, or the admin becomes slow.
+
 Check current prices and limits at [vercel.com/pricing](https://vercel.com/pricing) and [supabase.com/pricing](https://supabase.com/pricing).
 
 ## If something is wrong
