@@ -1,149 +1,265 @@
-/* The landing page. Its own small stylesheet: nothing here reaches the store, and nothing from the store reaches here. */
+/* The landing page. Its own small stylesheet: nothing here reaches the store, and nothing from the store reaches here.
+   html[data-film] is set before the first paint when the moving version is possible; without it the page is a set of still photos. */
 
 .ld {
-  --black: #000;
-  --light: #fff6e6;
-  --gold: #d9b069;
-  --amber: #c98a1f;
-  --edge: clamp(20px, 4.6vw, 84px);
+  --obsidian: #10100f;
+  --ivory: #f2ede4;
+  --gold: #c6a46a;
+  --brown: #39291f;
+  --stone: #a69b8b;
+  --edge: clamp(20px, 4.4vw, 84px);
+  --display: var(--ld-display), "Bodoni 72", Didot, serif;
+  --script: var(--ld-arabic), "Geeza Pro", serif;
 
-  --ink: var(--light);
-  --quiet: rgb(255 246 230 / .74);
-  --unlit: rgb(255 246 230 / .10);
   position: relative;
-  background: var(--black);
-  color: var(--ink);
-  font: 400 clamp(1.05rem, .98rem + .34vw, 1.3rem)/1.5 var(--ld-text), sans-serif;
+  background: var(--obsidian);
+  color: var(--ivory);
+  font: 400 clamp(1rem, .95rem + .22vw, 1.18rem)/1.55 var(--ld-text), system-ui, sans-serif;
   overflow-x: clip;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { background: #000; -webkit-text-size-adjust: 100%; }
+html { background: #10100f; -webkit-text-size-adjust: 100%; }
 body { margin: 0; -webkit-font-smoothing: antialiased; }
-.ld :is(h1, h2, p, ul) { margin: 0; padding: 0; list-style: none; }
+.ld :where(h1, h2, h3, p, ul, ol, figure) { margin: 0; padding: 0; list-style: none; font-weight: 400; }
 .ld a { color: inherit; }
-.ld :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.ld img { display: block; max-width: 100%; }
+.ld :focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
 
-.ld-stage { position: fixed; inset: 0; width: 100%; height: 100lvh; opacity: 0; pointer-events: none; }
-.ld[data-mode="scene"] .ld-stage { opacity: 1; }
+.ld-stage { position: fixed; inset: 0; width: 100%; height: 100lvh; pointer-events: none; opacity: 0; transition: opacity .5s; }
+.ld[data-drawn] .ld-stage { opacity: 1; }
 .ld main { position: relative; }
-.ld-skip { position: fixed; z-index: 9; top: -80px; left: 16px; padding: 12px 18px; background: var(--light); color: #000; }
-.ld .ld-skip { color: #000; }
-.ld-skip:focus { top: 16px; }
+.ld-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ld-lines { white-space: pre-line; }
+.ld .ld-skip { position: fixed; z-index: 9; top: -80px; left: 16px; padding: 12px 18px; background: var(--ivory); color: var(--obsidian); }
+.ld .ld-skip:focus { top: 16px; }
+
+/* ---------- type ---------- */
+.ld :is(.ld-shot, .ld-finale) :is(h1, h2), .ld-big {
+  font-family: var(--display); font-optical-sizing: auto; letter-spacing: -.022em; line-height: 1; text-wrap: balance;
+}
+.ld-shot :is(h1, h2), .ld-finale h2 { font-size: clamp(2.7rem, 6.1vw, 7.4rem); }
+.ld-big { font-size: clamp(3rem, 9.4vw, 11.5rem); }
+.ld-shot p { max-width: 21em; color: rgb(242 237 228 / .78); text-wrap: balance; }
+/* Words rise from behind an invisible edge; the edge leaves room for tails like the one of a "g". */
+.ld-w-mask { padding: .1em .05em .24em; margin: -.1em -.05em -.24em; }
+
+/* A thin blade of light that opens when you reach for it. */
+.ld-btn {
+  display: inline-flex; align-items: center; min-height: 58px; padding: 0 30px 0 28px; border: 0; border-radius: 0; cursor: pointer; touch-action: manipulation;
+  font: 500 1.02rem/1 var(--ld-text), sans-serif; text-decoration: none; white-space: nowrap;
+  color: var(--ivory); background: linear-gradient(var(--ivory), var(--ivory)) left / 3px 100% no-repeat rgb(242 237 228 / .10);
+  box-shadow: -10px 0 26px -12px rgb(255 196 120 / .7); transition: background-size .55s cubic-bezier(.7, 0, .15, 1), color .3s .12s, box-shadow .5s;
+}
+.ld-btn:is(:hover, :focus-visible) { background-size: 100% 100%; color: var(--obsidian); box-shadow: 0 0 70px -6px rgb(255 196 120 / .55); }
+.ld-btn:active { background-color: var(--gold); }
+.ld-link { display: inline-block; padding: 8px 0; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
 
 /* ---------- top ---------- */
 .ld-top {
-  position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
-  padding: calc(env(safe-area-inset-top) + clamp(16px, 2.4vw, 32px)) var(--edge) 0;
-  color: var(--light); transition: color .5s; pointer-events: none;
+  position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+  padding: calc(env(safe-area-inset-top) + clamp(14px, 2vw, 28px)) var(--edge) 0; color: var(--ivory);
 }
-.ld-logo { width: clamp(118px, 11vw, 168px); aspect-ratio: 900 / 295; background: var(--gold); mask: url(/brand/logo.png) center / contain no-repeat; transition: background-color .5s; }
-.ld-top__link { padding: 10px 0; pointer-events: auto; text-underline-offset: 6px; text-decoration-thickness: 1px; transition: opacity .35s, visibility .35s; }
-.ld[data-mode="scene"]:not([data-past="yes"]) .ld-top__link { opacity: 0; visibility: hidden; }
-.ld-top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -14px; background: #fff; opacity: 0; transition: opacity .3s; }
-.ld[data-tone="light"] .ld-top::before { opacity: .96; }
-.ld:is([data-tone="gold"], [data-tone="light"]) .ld-top { color: #000; }
-.ld:is([data-tone="gold"], [data-tone="light"]) .ld-logo { background: #000; }
+.ld-top a { pointer-events: auto; }
+.ld-top { transition: color .4s, translate .6s cubic-bezier(.6, 0, .1, 1); }
+.ld[data-nav="away"] .ld-top:not(:focus-within) { translate: 0 -120%; }
+.ld-logo { width: clamp(112px, 10vw, 150px); aspect-ratio: 900 / 295; background: var(--gold); mask: url(/brand/logo.png) center / contain no-repeat; transition: background-color .4s, opacity .6s, visibility .6s; }
+.ld-top__store { padding: 12px 0; font-size: .98rem; text-underline-offset: 7px; text-decoration-thickness: 1px; }
+.ld[data-tone="dark"] .ld-top__store { text-shadow: 0 0 14px rgb(16 16 15 / .8); }
+.ld[data-tone="light"] .ld-top { color: var(--obsidian); }
+.ld[data-tone="light"] .ld-logo { background: var(--obsidian); }
+/* In the first shot the name is already on the wall, metres high. */
+[data-film] .ld:is(:not([data-shot]), [data-shot="hero"]) .ld-logo { opacity: 0; visibility: hidden; }
 
-/* ---------- chapters ---------- */
-.ld-part { position: relative; }
-.ld-part--bottle { height: 112svh; }
-.ld-part--cap, .ld-part--perfume { height: 190svh; }
-.ld-part--spray, .ld-part--name { height: 210svh; }
-.ld-part--door { height: 230svh; }
-.ld-hold {
-  position: sticky; top: 0; height: 100svh; padding: 0 var(--edge) clamp(28px, 6svh, 72px);
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: clamp(14px, 2.2svh, 24px);
-}
-.ld :is(h1, h2) { font: 400 clamp(2.7rem, 7.3vw, 8.2rem)/.98 var(--ld-display), serif; letter-spacing: -.025em; text-wrap: balance; }
-.ld h2 { font-size: clamp(2.6rem, 6.2vw, 6.8rem); }
-.ld-hold p { max-width: 25em; color: var(--quiet); text-wrap: pretty; }
+/* ---------- the film ---------- */
+[data-film] .ld-film { height: calc(var(--length) * 100svh); }
+[data-film] .ld-film__view { position: sticky; top: 0; height: 100svh; overflow: clip; }
+[data-film] .ld-shot { position: absolute; inset: 0; visibility: hidden; opacity: 0; }
+.ld-shot { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(16px, 2.6svh, 28px); padding: 88px var(--edge) clamp(30px, 6.4svh, 68px); }
+.ld-shot, .ld-finale__view { isolation: isolate; }
+.ld-shot__side { display: grid; justify-items: start; gap: 24px; }
+.ld-moment { font: 400 clamp(3.4rem, 5vw, 5.4rem)/.8 var(--script); color: var(--gold); }
 
-/* Light crosses the headings as their chapter arrives (--near is set by the scene, 0 to 1). */
-.ld[data-mode="scene"] .ld-part:not(.ld-part--bottle, .ld-part--perfumes) .ld-hold h2 {
-  background: linear-gradient(100deg, var(--ink) calc(var(--near, 1) * 170% - 70%), var(--unlit) calc(var(--near, 1) * 170%));
-  -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .12em; margin-bottom: -.12em;
-}
+.ld-shot--hero, .ld-finale__view { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+.ld-shot--hero h1 { max-width: 5.6em; }
+.ld-shot--hero .ld-shot__side { max-width: 17.5em; }
+.ld-shot--cap { padding-left: 59vw; }
+.ld-shot--cap h2 { max-width: 4.6em; }
+.ld-shot--glass h2 { max-width: 6.4em; }
+.ld-shot--spray h2 { max-width: 5.6em; }
+[data-film] .ld-shot--spray { cursor: pointer; }
+.ld-shot--name { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+.ld-name { display: grid; gap: 8px; }
+.ld-name strong { font: 400 clamp(2rem, 3.2vw, 3.6rem)/1 var(--display); letter-spacing: -.02em; color: var(--ivory); }
+.ld-letters { display: flex; gap: clamp(16px, 2.4vw, 40px); }
+.ld-letters li { display: grid; justify-items: center; gap: 4px; }
+.ld-letters span { font: 400 clamp(2rem, 3vw, 3.2rem)/1.35 var(--script); color: var(--gold); }
+.ld-letters small { font-size: .92rem; color: var(--stone); }
 
-.ld-btn {
-  display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border: 0; border-radius: 0; cursor: pointer;
-  background: var(--light); color: #000; font: 500 1.08rem/1 var(--ld-text), sans-serif; text-decoration: none; touch-action: manipulation;
-  box-shadow: 0 0 0 0 rgb(255 205 130 / 0); transition: box-shadow .35s, background-color .2s;
-}
-.ld a.ld-btn { color: #000; }
-.ld-btn:hover { background: #fff; box-shadow: 0 0 64px 6px rgb(255 190 100 / .5); }
-.ld-btn:active { background: var(--gold); }
-.ld-link { display: inline-block; padding: 10px 0; text-underline-offset: 7px; text-decoration-thickness: 1px; }
-.ld-link:hover { text-decoration-thickness: 2px; }
-
-.ld-part--bottle h1 { max-width: 6.6em; }
-.ld-part--cap .ld-hold { justify-content: center; padding-left: 58vw; }
-.ld-part--cap h2 { max-width: 4.6em; }
-.ld-part--perfume { --ink: #000; --quiet: rgb(0 0 0 / .84); --unlit: rgb(0 0 0 / .08); color: #000; }
-.ld-part--perfume .ld-hold { justify-content: center; }
-.ld-part--perfume h2 { max-width: 6em; }
-.ld-part--perfume p { max-width: min(25em, 32vw); }
-.ld-part--spray .ld-hold { justify-content: center; }
-.ld-part--spray h2 { max-width: 6em; }
-.ld[data-mode] .ld-part--name h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-/* ---------- perfumes ---------- */
-.ld-part--perfumes { --ink: #000; color: #000; padding: clamp(110px, 20svh, 220px) var(--edge) 8svh; }
-.ld[data-mode="scene"] .ld-part--perfumes { opacity: clamp(0, var(--near, 1) * 2.6 - 1.3, 1); }
-.ld-part--perfumes h2 { max-width: 6em; margin-bottom: clamp(32px, 4vw, 64px); }
-.ld-part--perfumes ul { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: clamp(56px, 6vw, 110px); align-items: start; }
-.ld-part--perfumes li:nth-child(1) { grid-column: 1 / span 6; }
-.ld-part--perfumes li:nth-child(2) { grid-column: 9 / span 4; margin-top: 16vw; }
-.ld-part--perfumes li:nth-child(3) { grid-column: 2 / span 4; }
-.ld-part--perfumes li:nth-child(4) { grid-column: 7 / span 5; margin-top: 9vw; }
-.ld-part--perfumes li a { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; text-decoration: none; perspective: 900px; }
-.ld-part--perfumes li a > span:not(.ld-frame) { color: rgb(0 0 0 / .68); }
-.ld-frame { grid-column: 1 / -1; display: block; aspect-ratio: 4 / 5; margin-bottom: 18px; }
-.ld-frame img {
-  width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .5s cubic-bezier(.2, .7, .2, 1);
-}
-.ld-part--perfumes li strong { grid-column: 1 / -1; font: 400 clamp(1.6rem, 2.5vw, 2.6rem)/1.1 var(--ld-display), serif; letter-spacing: -.01em; margin-bottom: 6px; }
-.ld-part--perfumes li a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
-.ld-part--perfumes > .ld-link { margin-top: clamp(56px, 8vw, 120px); font-size: 1.2em; }
+/* ---------- perfumes on paper ---------- */
+.ld-perfumes, .ld-brand { position: relative; background: var(--ivory); color: var(--obsidian); }
+.ld-perfumes { padding: clamp(120px, 24svh, 260px) 0 clamp(90px, 18svh, 200px); overflow: clip; }
+.ld-perfumes > .ld-big { padding: 0 var(--edge); max-width: 7em; }
+.ld-spread a { position: relative; isolation: isolate; background: var(--ivory); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: end; min-height: max(112svh, 64vw); padding: 12svh var(--edge) 9svh; text-decoration: none; }
+.ld-spread__light { position: absolute; z-index: -1; inset: 7svh auto 7svh 50%; width: min(33vw, 540px); margin-left: calc(min(33vw, 540px) / -2); background: linear-gradient(#fffefb, #fbf7ee); }
+.ld-spread__name { position: absolute; z-index: 1; inset: 0; display: grid; place-content: start center; padding-top: 20svh; font: 400 min(24vw, calc(158vw / var(--long)))/1 var(--display); letter-spacing: -.045em; white-space: nowrap; color: var(--gold); pointer-events: none; }
+.ld-spread__photo { grid-column: 4 / span 6; grid-row: 1; align-self: end; margin-bottom: 3svh; display: grid; justify-items: center; }
+/* The photos have a white background. Multiplied onto the paper only the bottle remains, and the light behind it shines through the glass. */
+.ld-spread picture { mix-blend-mode: multiply; }
+/* Never larger than the uploaded photo can carry: a small photo stays a small, sharp object on a large page. */
+.ld-spread img { width: auto; height: auto; zoom: 1.35; max-height: calc(84svh / 1.35); transition: scale .9s cubic-bezier(.2, .7, .1, 1); }
+.ld-spread__facts { grid-column: 10 / span 3; grid-row: 1; display: grid; gap: 10px; color: var(--brown); }
+.ld-spread__facts h3 { font: 400 clamp(1.7rem, 2.3vw, 2.5rem)/1.05 var(--display); letter-spacing: -.015em; color: var(--obsidian); }
+.ld-spread__facts p span { margin-left: 14px; opacity: .8; }
+.ld-spread__line { text-wrap: pretty; }
+/* Every second perfume mirrors the page: the light moves to the right, the words to the left. */
+.ld-spread:nth-of-type(even) .ld-spread__light { left: 66%; width: min(25vw, 420px); margin-left: calc(min(25vw, 420px) / -2); inset-block: 0 7svh; }
+.ld-spread:nth-of-type(even) .ld-spread__photo { grid-column: 6 / span 6; justify-items: center; }
+.ld-spread:nth-of-type(even) .ld-spread__facts { grid-column: 1 / span 3; }
+.ld-spread:nth-of-type(even) .ld-spread__name { place-content: start; padding: 12svh 0 0 var(--edge); }
 @media (hover: hover) {
-  .ld-part--perfumes li a:hover img { transform: rotateY(calc(var(--lean-x, 0) * 11deg)) rotateX(calc(var(--lean-y, 0) * -8deg)) scale(1.03); transition-duration: .15s; }
+  .ld-spread a:hover img { scale: 1.035; }
+  .ld-spread a:hover .ld-link { text-decoration-thickness: 2px; }
+}
+.ld-all { display: block; margin-top: 8svh; text-decoration: none; }
+.ld-perfumes > .ld-all { max-width: none; }
+.ld-all::after { content: ""; display: block; height: 2px; margin-top: .14em; background: linear-gradient(90deg, var(--gold), var(--brown)); transform-origin: left; transform: scaleX(.18); transition: transform .9s cubic-bezier(.7, 0, .15, 1); }
+.ld-all:is(:hover, :focus-visible)::after { transform: none; }
+
+/* ---------- one drop, three parts ---------- */
+.ld-notes { position: relative; padding: 0 var(--edge); overflow: clip; }
+.ld-notes__intro { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.ld-notes__intro h2 { max-width: 6em; font-size: clamp(3rem, 7.6vw, 9.2rem); }
+.ld-notes__intro p { max-width: 19em; color: rgb(242 237 228 / .82); }
+.ld-notes__intro a { text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.ld-part { position: relative; min-height: 118svh; padding: 16svh 0; display: grid; align-content: center; gap: 5svh; }
+.ld-part--base { padding-bottom: 92svh; }
+.ld-part__head { display: grid; gap: 8px; max-width: 17em; }
+.ld-part__head h3 { font: 400 clamp(1.7rem, 2.4vw, 2.6rem)/1.1 var(--display); letter-spacing: -.01em; }
+.ld-part__head p { color: rgb(242 237 228 / .78); text-wrap: balance; }
+.ld-part--heart .ld-part__head { justify-self: end; }
+.ld-part ul { display: grid; gap: 1.5svh; }
+.ld-part li { font: 400 min(12.5vw, calc(100vw / var(--long)))/1.06 var(--display); letter-spacing: -.035em; white-space: nowrap; }
+.ld-part li:nth-child(even) { justify-self: end; }
+.ld-part--top li { justify-self: end; }
+.ld-part--heart li { font-size: min(9.4vw, calc(94vw / var(--long))); color: #e4cb9c; }
+.ld-part--base li { font-size: min(9.6vw, calc(80vw / var(--long))); color: var(--gold); }
+
+/* ---------- the brand ---------- */
+.ld-brand { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding: clamp(110px, 22svh, 240px) var(--edge) clamp(110px, 22svh, 240px); overflow: clip; }
+.ld-brand h2 { grid-column: 1 / -1; display: grid; }
+.ld-brand h2 span:nth-child(2) { margin-left: 16.5vw; }
+.ld-brand h2 span:nth-child(3) { margin-left: 33vw; }
+.ld-brand h2 .ld-w-mask, .ld-brand h2 .ld-w { margin-left: 0; }
+.ld-brand figure > div { overflow: clip; background: var(--obsidian); }
+.ld-brand img { width: 100%; height: 100%; object-fit: cover; }
+.ld-brand figcaption { margin-top: 16px; max-width: 19em; color: var(--brown); text-wrap: balance; }
+.ld-brand__stone { grid-column: 1 / -1; margin: clamp(50px, 9svh, 110px) calc(var(--edge) * -1) 0; }
+.ld-brand__stone > div { height: min(100svh, 62vw); }
+.ld-brand__stone figcaption { margin-left: var(--edge); }
+.ld-brand__ring { grid-column: 2 / span 4; margin-top: clamp(80px, 16svh, 200px); }
+.ld-brand__ring > div, .ld-brand__script > div { aspect-ratio: 5 / 7; }
+.ld-brand__about { grid-column: 7 / span 6; align-self: end; margin-top: clamp(80px, 16svh, 200px); font: 400 clamp(1.45rem, 2.15vw, 2.5rem)/1.28 var(--display); letter-spacing: -.01em; text-wrap: pretty; }
+.ld-brand__script { grid-column: 8 / span 5; margin-top: clamp(80px, 14svh, 170px); }
+
+/* ---------- the last shot ---------- */
+[data-film] .ld-finale { height: 230svh; }
+.ld-finale__view { position: sticky; top: 0; height: 100svh; display: flex; padding: 88px var(--edge) clamp(30px, 6.4svh, 68px); }
+.ld-finale h2 { max-width: 5.4em; }
+.ld[data-leaving] :is(.ld-finale__view, .ld-top, .ld-foot) { opacity: 0; transition: opacity .35s; }
+
+/* ---------- foot ---------- */
+.ld-foot {
+  position: relative; display: grid; grid-template-columns: 1.7fr repeat(4, 1fr); gap: clamp(36px, 5vw, 72px) 32px; background: linear-gradient(transparent, var(--obsidian) 34svh);
+  padding: 38svh var(--edge) calc(env(safe-area-inset-bottom) + 28px); font-size: 1rem;
+}
+.ld-foot__brand { display: grid; align-content: start; justify-items: start; gap: 14px; }
+.ld-foot__logo { width: clamp(170px, 17vw, 250px); aspect-ratio: 900 / 295; background: var(--gold); mask: url(/brand/logo.png) center / contain no-repeat; }
+.ld-foot__name { font: 400 1.9rem/1.5 var(--script); color: var(--gold); }
+.ld-foot h2 { font: 400 1.35rem/1.2 var(--display); margin-bottom: 14px; }
+.ld-foot li { color: var(--stone); }
+.ld-foot li a { display: inline-block; padding: 6px 0; text-decoration: none; }
+.ld-foot li a:hover { color: var(--ivory); text-decoration: underline; text-underline-offset: 6px; }
+.ld-foot__base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; margin-top: 20px; color: var(--stone); font-size: .92rem; }
+
+/* ---------- upright screens: the bottle above, the words below ---------- */
+@media (max-aspect-ratio: 95/100) {
+  .ld-shot :is(h1, h2), .ld-finale h2 { font-size: clamp(2.4rem, min(12.2vw, 7.2svh), 6.6rem); }
+  .ld .ld-shot { justify-content: flex-end; align-items: flex-start; flex-direction: column; padding: 88px var(--edge) calc(env(safe-area-inset-bottom) + clamp(24px, 5svh, 60px)); gap: 16px; }
+  .ld-shot__side { gap: 18px; }
+  .ld-shot::before, .ld-finale__view::before {
+    content: ""; position: absolute; z-index: -1; inset: 46% 0 0; background: linear-gradient(transparent, rgb(16 16 15 / .82) 34%, var(--obsidian) 78%);
+  }
+  .ld-shot--glass::before { inset-block-start: 60%; }
+  .ld-shot--name::before { inset-block-start: 68%; }
+  .ld-shot--cap { padding-left: var(--edge); }
+  .ld-finale__view { flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 18px; padding-bottom: calc(env(safe-area-inset-bottom) + clamp(24px, 5svh, 60px)); }
+  .ld .ld-shot--name { align-items: center; text-align: center; gap: 22px; }
+  .ld-name { justify-items: center; }
+  .ld-letters { gap: 22px; }
+
+  .ld-big { font-size: clamp(3.1rem, 15vw, 8rem); }
+  .ld-spread a, .ld-spread:nth-of-type(even) a { min-height: 0; padding: 9svh var(--edge) 7svh; row-gap: 34px; }
+  .ld-spread__light { width: 78vw; margin-left: -39vw; inset-block: 5svh auto; height: 64svh; }
+  .ld-spread:nth-of-type(even) .ld-spread__light { left: 64%; width: 50vw; margin-left: -25vw; inset-block: 5svh auto; }
+  .ld-spread__name { padding-top: 14svh; font-size: min(32vw, calc(174vw / var(--long))); }
+  .ld-spread:nth-of-type(even) .ld-spread__name { padding-top: 11svh; }
+  .ld-spread__photo, .ld-spread:nth-of-type(even) .ld-spread__photo { grid-column: 1 / -1; height: 58svh; align-content: center; align-self: auto; margin: 0; }
+  .ld-spread img { max-height: calc(58svh / 1.35); }
+  .ld-spread__facts, .ld-spread:nth-of-type(even) .ld-spread__facts { grid-column: 1 / span 10; grid-row: 2; }
+  .ld-spread:nth-of-type(even) .ld-spread__facts { grid-column: 3 / span 10; }
+
+  .ld-notes__intro { justify-content: flex-end; padding-bottom: 9svh; }
+  .ld-notes__intro h2 { font-size: clamp(2.4rem, 12.4vw, 7rem); }
+  .ld-part { min-height: 96svh; }
+  .ld-part ul { gap: 3.4svh; }
+  .ld-part :is(li, li:nth-child(n)) { font-size: min(19vw, calc(150vw / var(--long))); }
+  .ld-part--base { padding-bottom: 104svh; }
+
+  .ld-brand h2 span:nth-child(2) { margin-left: 8vw; }
+  .ld-brand h2 span:nth-child(3) { margin-left: 0; }
+  .ld-brand__stone > div { height: 118vw; }
+  .ld-brand__stone img { object-position: 26% 50%; }
+  .ld-brand__ring { grid-column: 1 / span 9; }
+  .ld-brand__about { grid-column: 1 / -1; }
+  .ld-brand__script { grid-column: 4 / span 9; }
+
+  .ld-foot { grid-template-columns: 1fr 1fr; }
+  .ld-foot__brand { grid-column: 1 / -1; }
+}
+/* Low, wide windows and phones held sideways. */
+@media (max-height: 520px) and (min-aspect-ratio: 95/100) {
+  .ld-shot :is(h1, h2), .ld-finale h2 { font-size: clamp(2rem, 5.4vw, 3.4rem); }
+  .ld-shot { gap: 10px; padding-top: 56px; }
+  .ld-shot p { font-size: .95rem; }
+  .ld-btn { min-height: 48px; }
+  .ld-spread__line { display: none; }
 }
 
-/* ---------- name and door ---------- */
-.ld-part--name p { max-width: 14em; }
-.ld-part--door p { max-width: min(17em, 26vw); }
-.ld[data-mode="scene"] .ld-hold { opacity: clamp(0, var(--near, 1) * 4 - 1.7, 1); }
-.ld.ld[data-leaving] .ld-hold { opacity: 0; transition: opacity .3s; }
-
-/* ---------- phones and other tall screens: the bottle above, the words below ---------- */
-@media (max-aspect-ratio: 95/100) {
-  .ld .ld-hold { justify-content: flex-end; align-items: flex-start; padding-bottom: calc(env(safe-area-inset-bottom) + clamp(24px, 5svh, 56px)); }
-  .ld :is(h1, h2) { font-size: clamp(2.6rem, 12.4vw, 6rem); }
-  .ld-part--cap .ld-hold { padding-left: var(--edge); }
-  .ld-part--door p { max-width: 17em; }
-  .ld-part--perfume p { max-width: 25em; }
-  .ld .ld-part--name .ld-hold { align-items: center; padding-bottom: 27svh; text-align: center; }
-  .ld-part--perfumes li:nth-child(n) { margin-top: 0; }
-  .ld-part--perfumes li:nth-child(odd) { grid-column: 1 / span 9; }
-  .ld-part--perfumes li:nth-child(even) { grid-column: 4 / span 9; }
-}
-@media (max-width: 480px) { .ld-btn { min-height: 54px; } }
-
-/* ---------- photo version: no 3D, or the visitor asked for less motion ----------
-   The pictures are stills of the same scene, wide and tall. They are only downloaded when this version is shown. */
-.ld[data-mode="photo"] .ld-stage, .ld[data-mode="photo"] .ld-part--spray, .ld[data-mode="photo"] .ld-play { display: none; }
-.ld[data-mode="photo"] .ld-top { position: absolute; }
-.ld[data-mode="photo"] .ld-part:not(.ld-part--perfumes) { height: 100svh; background-position: center; background-size: cover; }
-.ld[data-mode="photo"] .ld-part--bottle { background-image: url(/landing/still-0.webp); }
-.ld[data-mode="photo"] .ld-part--cap { background-image: url(/landing/still-1.webp); }
-.ld[data-mode="photo"] .ld-part--perfume { background-color: #dfa954; background-image: url(/landing/still-2.webp); }
-.ld[data-mode="photo"] .ld-part--name { background-image: url(/landing/still-4.webp); }
-.ld[data-mode="photo"] .ld-part--door { background-image: url(/landing/still-6.webp); }
-.ld[data-mode="photo"] .ld-part--perfumes { background: #fff; }
-@media (max-aspect-ratio: 95/100) {
-  .ld[data-mode="photo"] .ld-part--bottle { background-image: url(/landing/still-0-tall.webp); }
-  .ld[data-mode="photo"] .ld-part--cap { background-image: url(/landing/still-1-tall.webp); }
-  .ld[data-mode="photo"] .ld-part--perfume { background-image: url(/landing/still-2-tall.webp); }
-  .ld[data-mode="photo"] .ld-part--name { background-image: url(/landing/still-4-tall.webp); }
-  .ld[data-mode="photo"] .ld-part--door { background-image: url(/landing/still-6-tall.webp); }
+/* ---------- still version: no 3D, or the visitor asked for less motion ----------
+   The pictures are photos of the same scene. They are only downloaded when this version is shown. */
+html:not([data-film]) {
+  .ld-stage, .ld-shot--spray { display: none; }
+  .ld-top { position: absolute; }
+  .ld-shot, .ld-finale__view { position: relative; height: 100svh; min-height: 560px; background: center / cover no-repeat var(--obsidian); }
+  .ld-shot--hero { background-image: url(/landing/still-hero.webp); }
+  .ld-shot--cap { background-image: url(/landing/still-cap.webp); }
+  .ld-shot--glass { background-image: url(/landing/still-glass.webp); }
+  .ld-shot--name { background-image: url(/landing/still-name.webp); }
+  .ld-finale__view { background-image: url(/landing/still-finale.webp); }
+  .ld-logo { visibility: hidden; }
+  .ld-notes { background: radial-gradient(90% 60% at 60% 30%, #39291f, transparent) var(--obsidian); }
+  .ld-part { min-height: 0; padding: 8svh 0; }
+  .ld-notes__intro { min-height: 70svh; }
+  .ld-foot { padding-top: 14svh; }
+  @media (max-aspect-ratio: 95/100) {
+    .ld-shot--hero { background-image: url(/landing/still-hero-tall.webp); }
+    .ld-shot--cap { background-image: url(/landing/still-cap-tall.webp); }
+    .ld-shot--glass { background-image: url(/landing/still-glass-tall.webp); }
+    .ld-shot--name { background-image: url(/landing/still-name-tall.webp); }
+    .ld-finale__view { background-image: url(/landing/still-finale-tall.webp); }
+  }
 }
 @media (prefers-reduced-motion: reduce) { .ld * { transition: none !important; } }
+/* Lenis, the smooth wheel. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }

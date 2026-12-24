@@ -30,6 +30,10 @@ Visitors first see the landing page with the 3D bottle, at your main address. **
 
 The landing page shows up to four perfumes that have a photo and are in stock. The ones ticked **Feature on the homepage** come first.
 
+- **Photos:** use a white background and a picture at least 1400 pixels high. A small photo is shown small, so it stays sharp.
+- **The language of fragrance** follows one perfume from its top notes to its base notes. It uses the first shown perfume that has top, heart and base notes all filled in.
+- **WhatsApp, Instagram, phone and email** appear at the bottom once you fill them in under **Settings**.
+
 ## What the store homepage shows
 
 - **Banner:** the first slide is yours to write. **Extra banner 1 and 2** appear once you add a photo: use them for an offer, a season or a launch.
