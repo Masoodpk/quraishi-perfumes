@@ -1,0 +1,149 @@
+/* The landing page. Its own small stylesheet: nothing here reaches the store, and nothing from the store reaches here. */
+
+.ld {
+  --black: #000;
+  --light: #fff6e6;
+  --gold: #d9b069;
+  --amber: #c98a1f;
+  --edge: clamp(20px, 4.6vw, 84px);
+
+  --ink: var(--light);
+  --quiet: rgb(255 246 230 / .74);
+  --unlit: rgb(255 246 230 / .10);
+  position: relative;
+  background: var(--black);
+  color: var(--ink);
+  font: 400 clamp(1.05rem, .98rem + .34vw, 1.3rem)/1.5 var(--ld-text), sans-serif;
+  overflow-x: clip;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #000; -webkit-text-size-adjust: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+.ld :is(h1, h2, p, ul) { margin: 0; padding: 0; list-style: none; }
+.ld a { color: inherit; }
+.ld :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+.ld-stage { position: fixed; inset: 0; width: 100%; height: 100lvh; opacity: 0; pointer-events: none; }
+.ld[data-mode="scene"] .ld-stage { opacity: 1; }
+.ld main { position: relative; }
+.ld-skip { position: fixed; z-index: 9; top: -80px; left: 16px; padding: 12px 18px; background: var(--light); color: #000; }
+.ld .ld-skip { color: #000; }
+.ld-skip:focus { top: 16px; }
+
+/* ---------- top ---------- */
+.ld-top {
+  position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + clamp(16px, 2.4vw, 32px)) var(--edge) 0;
+  color: var(--light); transition: color .5s; pointer-events: none;
+}
+.ld-logo { width: clamp(118px, 11vw, 168px); aspect-ratio: 900 / 295; background: var(--gold); mask: url(/brand/logo.png) center / contain no-repeat; transition: background-color .5s; }
+.ld-top__link { padding: 10px 0; pointer-events: auto; text-underline-offset: 6px; text-decoration-thickness: 1px; transition: opacity .35s, visibility .35s; }
+.ld[data-mode="scene"]:not([data-past="yes"]) .ld-top__link { opacity: 0; visibility: hidden; }
+.ld-top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -14px; background: #fff; opacity: 0; transition: opacity .3s; }
+.ld[data-tone="light"] .ld-top::before { opacity: .96; }
+.ld:is([data-tone="gold"], [data-tone="light"]) .ld-top { color: #000; }
+.ld:is([data-tone="gold"], [data-tone="light"]) .ld-logo { background: #000; }
+
+/* ---------- chapters ---------- */
+.ld-part { position: relative; }
+.ld-part--bottle { height: 112svh; }
+.ld-part--cap, .ld-part--perfume { height: 190svh; }
+.ld-part--spray, .ld-part--name { height: 210svh; }
+.ld-part--door { height: 230svh; }
+.ld-hold {
+  position: sticky; top: 0; height: 100svh; padding: 0 var(--edge) clamp(28px, 6svh, 72px);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: clamp(14px, 2.2svh, 24px);
+}
+.ld :is(h1, h2) { font: 400 clamp(2.7rem, 7.3vw, 8.2rem)/.98 var(--ld-display), serif; letter-spacing: -.025em; text-wrap: balance; }
+.ld h2 { font-size: clamp(2.6rem, 6.2vw, 6.8rem); }
+.ld-hold p { max-width: 25em; color: var(--quiet); text-wrap: pretty; }
+
+/* Light crosses the headings as their chapter arrives (--near is set by the scene, 0 to 1). */
+.ld[data-mode="scene"] .ld-part:not(.ld-part--bottle, .ld-part--perfumes) .ld-hold h2 {
+  background: linear-gradient(100deg, var(--ink) calc(var(--near, 1) * 170% - 70%), var(--unlit) calc(var(--near, 1) * 170%));
+  -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .12em; margin-bottom: -.12em;
+}
+
+.ld-btn {
+  display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border: 0; border-radius: 0; cursor: pointer;
+  background: var(--light); color: #000; font: 500 1.08rem/1 var(--ld-text), sans-serif; text-decoration: none; touch-action: manipulation;
+  box-shadow: 0 0 0 0 rgb(255 205 130 / 0); transition: box-shadow .35s, background-color .2s;
+}
+.ld a.ld-btn { color: #000; }
+.ld-btn:hover { background: #fff; box-shadow: 0 0 64px 6px rgb(255 190 100 / .5); }
+.ld-btn:active { background: var(--gold); }
+.ld-link { display: inline-block; padding: 10px 0; text-underline-offset: 7px; text-decoration-thickness: 1px; }
+.ld-link:hover { text-decoration-thickness: 2px; }
+
+.ld-part--bottle h1 { max-width: 6.6em; }
+.ld-part--cap .ld-hold { justify-content: center; padding-left: 58vw; }
+.ld-part--cap h2 { max-width: 4.6em; }
+.ld-part--perfume { --ink: #000; --quiet: rgb(0 0 0 / .84); --unlit: rgb(0 0 0 / .08); color: #000; }
+.ld-part--perfume .ld-hold { justify-content: center; }
+.ld-part--perfume h2 { max-width: 6em; }
+.ld-part--perfume p { max-width: min(25em, 32vw); }
+.ld-part--spray .ld-hold { justify-content: center; }
+.ld-part--spray h2 { max-width: 6em; }
+.ld[data-mode] .ld-part--name h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- perfumes ---------- */
+.ld-part--perfumes { --ink: #000; color: #000; padding: clamp(110px, 20svh, 220px) var(--edge) 8svh; }
+.ld[data-mode="scene"] .ld-part--perfumes { opacity: clamp(0, var(--near, 1) * 2.6 - 1.3, 1); }
+.ld-part--perfumes h2 { max-width: 6em; margin-bottom: clamp(32px, 4vw, 64px); }
+.ld-part--perfumes ul { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: clamp(56px, 6vw, 110px); align-items: start; }
+.ld-part--perfumes li:nth-child(1) { grid-column: 1 / span 6; }
+.ld-part--perfumes li:nth-child(2) { grid-column: 9 / span 4; margin-top: 16vw; }
+.ld-part--perfumes li:nth-child(3) { grid-column: 2 / span 4; }
+.ld-part--perfumes li:nth-child(4) { grid-column: 7 / span 5; margin-top: 9vw; }
+.ld-part--perfumes li a { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; text-decoration: none; perspective: 900px; }
+.ld-part--perfumes li a > span:not(.ld-frame) { color: rgb(0 0 0 / .68); }
+.ld-frame { grid-column: 1 / -1; display: block; aspect-ratio: 4 / 5; margin-bottom: 18px; }
+.ld-frame img {
+  width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+.ld-part--perfumes li strong { grid-column: 1 / -1; font: 400 clamp(1.6rem, 2.5vw, 2.6rem)/1.1 var(--ld-display), serif; letter-spacing: -.01em; margin-bottom: 6px; }
+.ld-part--perfumes li a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.ld-part--perfumes > .ld-link { margin-top: clamp(56px, 8vw, 120px); font-size: 1.2em; }
+@media (hover: hover) {
+  .ld-part--perfumes li a:hover img { transform: rotateY(calc(var(--lean-x, 0) * 11deg)) rotateX(calc(var(--lean-y, 0) * -8deg)) scale(1.03); transition-duration: .15s; }
+}
+
+/* ---------- name and door ---------- */
+.ld-part--name p { max-width: 14em; }
+.ld-part--door p { max-width: min(17em, 26vw); }
+.ld[data-mode="scene"] .ld-hold { opacity: clamp(0, var(--near, 1) * 4 - 1.7, 1); }
+.ld.ld[data-leaving] .ld-hold { opacity: 0; transition: opacity .3s; }
+
+/* ---------- phones and other tall screens: the bottle above, the words below ---------- */
+@media (max-aspect-ratio: 95/100) {
+  .ld .ld-hold { justify-content: flex-end; align-items: flex-start; padding-bottom: calc(env(safe-area-inset-bottom) + clamp(24px, 5svh, 56px)); }
+  .ld :is(h1, h2) { font-size: clamp(2.6rem, 12.4vw, 6rem); }
+  .ld-part--cap .ld-hold { padding-left: var(--edge); }
+  .ld-part--door p { max-width: 17em; }
+  .ld-part--perfume p { max-width: 25em; }
+  .ld .ld-part--name .ld-hold { align-items: center; padding-bottom: 27svh; text-align: center; }
+  .ld-part--perfumes li:nth-child(n) { margin-top: 0; }
+  .ld-part--perfumes li:nth-child(odd) { grid-column: 1 / span 9; }
+  .ld-part--perfumes li:nth-child(even) { grid-column: 4 / span 9; }
+}
+@media (max-width: 480px) { .ld-btn { min-height: 54px; } }
+
+/* ---------- photo version: no 3D, or the visitor asked for less motion ----------
+   The pictures are stills of the same scene, wide and tall. They are only downloaded when this version is shown. */
+.ld[data-mode="photo"] .ld-stage, .ld[data-mode="photo"] .ld-part--spray, .ld[data-mode="photo"] .ld-play { display: none; }
+.ld[data-mode="photo"] .ld-top { position: absolute; }
+.ld[data-mode="photo"] .ld-part:not(.ld-part--perfumes) { height: 100svh; background-position: center; background-size: cover; }
+.ld[data-mode="photo"] .ld-part--bottle { background-image: url(/landing/still-0.webp); }
+.ld[data-mode="photo"] .ld-part--cap { background-image: url(/landing/still-1.webp); }
+.ld[data-mode="photo"] .ld-part--perfume { background-color: #dfa954; background-image: url(/landing/still-2.webp); }
+.ld[data-mode="photo"] .ld-part--name { background-image: url(/landing/still-4.webp); }
+.ld[data-mode="photo"] .ld-part--door { background-image: url(/landing/still-6.webp); }
+.ld[data-mode="photo"] .ld-part--perfumes { background: #fff; }
+@media (max-aspect-ratio: 95/100) {
+  .ld[data-mode="photo"] .ld-part--bottle { background-image: url(/landing/still-0-tall.webp); }
+  .ld[data-mode="photo"] .ld-part--cap { background-image: url(/landing/still-1-tall.webp); }
+  .ld[data-mode="photo"] .ld-part--perfume { background-image: url(/landing/still-2-tall.webp); }
+  .ld[data-mode="photo"] .ld-part--name { background-image: url(/landing/still-4-tall.webp); }
+  .ld[data-mode="photo"] .ld-part--door { background-image: url(/landing/still-6-tall.webp); }
+}
+@media (prefers-reduced-motion: reduce) { .ld * { transition: none !important; } }

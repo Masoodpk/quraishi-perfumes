@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Logo, Socials, WaLink } from '@/components/bits';
 import { Announce } from '@/components/announce';
+import { Document, storeMetadata, storeViewport } from '@/components/document';
 import { Header } from '@/components/header';
 import { Icon } from '@/components/icon';
 import { Photo } from '@/components/photo';
@@ -9,8 +10,11 @@ import { Toast } from '@/components/toast';
 import { valuesOf } from '@/lib/catalogue';
 import { safeUrl } from '@/lib/settings';
 import { getShop } from '@/lib/shop';
-import { SITE_NAME } from '@/lib/site';
+import { SITE_NAME, STORE_HOME } from '@/lib/site';
 import { waUrl } from '@/lib/whatsapp';
+
+export const metadata = storeMetadata;
+export const viewport = storeViewport;
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
   const { settings: s, categories, pages, products } = await getShop();
@@ -19,7 +23,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
   const pick = products.find((p) => p.featured && p.images[0]) ?? products.find((p) => p.images[0]);
   const menu = [
     { href: '/shop?sort=new', label: 'New in' },
-    ...(s.finder_heading ? [{ href: '/#find', label: 'Find your scent' }] : []),
+    ...(s.finder_heading ? [{ href: `${STORE_HOME}#find`, label: 'Find your scent' }] : []),
     ...(pages.some((p) => p.slug === 'about-us') ? [{ href: '/about-us', label: 'About' }] : []),
     { href: '/contact-us', label: 'Contact' },
   ];
@@ -28,7 +32,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
   const announceUrl = safeUrl(s.announce_url);
 
   return (
-    <>
+    <Document>
       <a className="qp-skip" href="#main">Skip to content</a>
       {announcements.length > 0 && <Announce lines={announcements} href={announceUrl} />}
       <Header
@@ -85,6 +89,6 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       <TabBar waHref={waUrl(number, s.wa_general)} />
       <a className="qp-float" href={waUrl(number, s.wa_general)} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><Icon name="whatsapp" size={28} /></a>
       <Toast />
-    </>
+    </Document>
   );
 }

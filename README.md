@@ -21,7 +21,8 @@ Perfume catalogue with WhatsApp ordering. Customers choose perfumes and send the
 
 | Path | Contents |
 | --- | --- |
-| `app/(shop)/` | Public pages |
+| `landing/` | The landing page at `/`, kept apart from the store ([its own notes](landing/README.md)) |
+| `app/(shop)/` | The store. Its front page is `/store` |
 | `app/admin/` | Owner's admin; `actions.ts` holds every save |
 | `components/` | Shared interface parts |
 | `lib/` | Prices, WhatsApp messages, filters, cart, settings, Supabase access |
