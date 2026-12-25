@@ -3,14 +3,13 @@ import type { Settings } from '@/lib/settings';
 import { safeUrl } from '@/lib/settings';
 import { maxPrice, minPrice, rupees, sizePrice } from '@/lib/pricing';
 import type { Size } from '@/lib/types';
-import { STORE_HOME } from '@/lib/site';
 import { waUrl } from '@/lib/whatsapp';
 import { Icon } from './icon';
 
 export function Logo({ className = '', link = true }: { className?: string; link?: boolean }) {
   // eslint-disable-next-line @next/next/no-img-element
   const img = <img className="qp-logo__img" src="/brand/logo.png" alt="Quraishi Perfumes" width={900} height={295} decoding="async" />;
-  return link ? <Link href={STORE_HOME} className={`qp-logo__link ${className}`}>{img}</Link> : img;
+  return link ? <Link href="/" className={`qp-logo__link ${className}`}>{img}</Link> : img;
 }
 
 export function WaLink({ settings, className, label = 'Chat on WhatsApp', size = 20 }: { settings: Settings; className: string; label?: string; size?: number }) {
@@ -64,7 +63,7 @@ export function Price({ sizes }: { sizes: Size[] }) {
 export function Breadcrumb({ items }: { items: [string, string?][] }) {
   return (
     <nav className="qp-breadcrumb" aria-label="Breadcrumb">
-      <Link href={STORE_HOME}>Home</Link>
+      <Link href="/">Home</Link>
       {items.map(([name, href]) => (
         <span key={name} style={{ display: 'contents' }}>
           <span aria-hidden="true">/</span>

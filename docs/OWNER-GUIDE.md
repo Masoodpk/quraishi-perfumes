@@ -24,17 +24,7 @@ To hide a perfume without deleting it, untick **Show in the shop**. To put it on
 
 WhatsApp number, contact details, homepage text and photos, reviews, social links. Each block has its own **Save** button. The WhatsApp number needs the country code: `91` and then the 10 digits.
 
-## The landing page
-
-Visitors first see the landing page with the 3D bottle, at your main address. **Enter the store** opens the store at `/store`, so share `/store` or a perfume's own page when you want people to go straight to the perfumes.
-
-The landing page shows up to four perfumes that have a photo and are in stock. The ones ticked **Feature on the homepage** come first.
-
-- **Photos:** use a white background and a picture at least 1400 pixels high. A small photo is shown small, so it stays sharp.
-- **The language of fragrance** follows one perfume from its top notes to its base notes. It uses the first shown perfume that has top, heart and base notes all filled in.
-- **WhatsApp, Instagram, phone and email** appear at the bottom once you fill them in under **Settings**.
-
-## What the store homepage shows
+## What the homepage shows
 
 - **Banner:** the first slide is yours to write. **Extra banner 1 and 2** appear once you add a photo: use them for an offer, a season or a launch.
 - **Featured perfumes:** the first perfume with **Feature on the homepage** ticked gets its own large section. The next two become banner slides. They need a photo and stock.

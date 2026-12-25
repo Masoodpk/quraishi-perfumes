@@ -13,13 +13,13 @@ import { imageUrl } from '@/lib/images';
 import { minPrice, productInStock } from '@/lib/pricing';
 import { safeUrl, type Settings } from '@/lib/settings';
 import { getShop } from '@/lib/shop';
-import { SITE_NAME, siteUrl, STORE_HOME } from '@/lib/site';
+import { SITE_NAME, siteUrl } from '@/lib/site';
 import type { Product } from '@/lib/types';
 import type { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings: s } = await getShop();
-  return { title: 'Perfume store', description: s.hero_text.slice(0, 158), alternates: { canonical: STORE_HOME } };
+  return { description: s.hero_text.slice(0, 158), alternates: { canonical: '/' } };
 }
 
 function Promo({ n, s, attars = true }: { n: 1 | 2; s: Settings; attars?: boolean }) {
@@ -143,7 +143,7 @@ export default async function Home() {
     <main id="main" className="qp-main qp-main--home">
       <JsonLd
         data={{
-          '@context': 'https://schema.org', '@type': 'Store', name: SITE_NAME, url: base + STORE_HOME,
+          '@context': 'https://schema.org', '@type': 'Store', name: SITE_NAME, url: base,
           logo: `${base}/brand/logo.png`, image: s.hero_image ? imageUrl(s.hero_image, 1400) : `${base}/brand/share.jpg`,
           email: s.email || undefined, telephone: number ? `+${number}` : undefined, address: s.address || undefined,
           sameAs: [s.instagram, s.facebook, s.youtube].map(safeUrl).filter(Boolean),
